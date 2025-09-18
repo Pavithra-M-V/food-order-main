@@ -45,8 +45,20 @@
 									echo  '<li class="nav-item"><a href="logout.php" class="nav-link active">Logout</a> </li>';
 							}
 						?>
+                        <form action="food-search.php" method="GET" style="display:inline;">
+  <input type="text" name="q" placeholder="Search food..." value="<?php echo isset($_GET['q'])?htmlspecialchars($_GET['q']):''; ?>">
+  <button type="submit">Search</button>
+</form>
+
                     </li>
                 </ul>
+                
+                <form action="<?php echo SITEURL; ?>food-search.php" method="GET" style="display:inline;">
+  <input type="text" name="q" placeholder="Search food..." 
+         value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>">
+  <button type="submit">Search</button>
+</form>
+
             </div>
 
             <div class="clearfix"></div>

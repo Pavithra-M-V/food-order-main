@@ -1,15 +1,25 @@
-
 <?php include('partials-front/menu.php'); ?>
-
-
 
     <!-- CAtegories Section Starts Here -->
     <section class="categories">
         <div class="container">
             <h2 class="text-center">Explore Foods</h2>
 
-            <?php 
+            <!-- 🔎 Category Filter Links -->
+            <div class="text-center" style="margin:15px 0;">
+            <?php
+                $sql = "SELECT id, title FROM tbl_category WHERE active='Yes'";
+                $res = mysqli_query($conn, $sql);
+                while ($row = mysqli_fetch_assoc($res)) {
+                    echo '<a href="food-search.php?category_id=' . (int)$row['id'] . '" 
+                             style="margin:0 10px; font-weight:bold; color:#ff6b81;">'
+                         . htmlspecialchars($row['title']) . '</a>';
+                }
+            ?>
+            </div>
+            <!-- 🔎 End Filter Links -->
 
+            <?php 
                 //Display all the cateories that are active
                 //Sql Query
                 $sql = "SELECT * FROM tbl_category WHERE active='Yes'";
@@ -49,7 +59,6 @@
                                     }
                                 ?>
                                 
-
                                 <h3 class="float-text text-white"><?php echo $title; ?></h3>
                             </div>
                         </a>
@@ -62,14 +71,11 @@
                     //CAtegories Not Available
                     echo "<div class='error'>Category not found.</div>";
                 }
-            
             ?>
             
-
             <div class="clearfix"></div>
         </div>
     </section>
     <!-- Categories Section Ends Here -->
-
 
     <?php include('partials-front/footer.php'); ?>
